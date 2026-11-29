@@ -23,7 +23,7 @@ namespace pluginVivado.Views
             pluginVerilog.Data.VerilogFile? vFile = file as pluginVerilog.Data.VerilogFile;
             if (vFile == null) return null;
 
-            pluginVerilog.Data.SimulationSetup? simulationSetup = pluginVerilog.Data.SimulationSetup.Create(vFile);
+            SystemVerilogCore.Data.SimulationSetup? simulationSetup = pluginVerilog.Data.SimulationSetup.Create(vFile);
             if (simulationSetup == null) return null;
 
             SimulationTab tab = new SimulationTab(simulationSetup.TopName, "play", Plugin.ThemeColor, true);
@@ -35,7 +35,7 @@ namespace pluginVivado.Views
         }
 
         public SimPanel SimPanel;
-        protected pluginVerilog.Data.SimulationSetup? SimulationSetup;
+        protected SystemVerilogCore.Data.SimulationSetup? SimulationSetup;
         protected CodeEditor2.Shells.WinCmdShell? shell;
         private CancellationTokenSource tokenSource = new CancellationTokenSource();
 
